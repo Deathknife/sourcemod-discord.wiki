@@ -37,3 +37,46 @@ Retrieves all online guild members starting from afterUserID.
 | guild   	| Unique Guild Snowflake |
 | hMemberList	| JSON Array List containing [DiscordGuildUser](https://github.com/Deathknife/sourcemod-discord/wiki/Guild-Member-Object) Objects. Handle is closed after callback finished |
 
+
+***
+## Examples
+```
+gBot.GetGuildOnlineMembers(id, OnGetOnlineMembers);
+gBot.GetGuildOnlineMembersAll(id, OnGetOnlineMembersAll);
+```
+
+```
+public void OnGetOnlineMembers(DiscordBot bot, char[] guild, Handle hMemberList) {
+	for(int i = 0; i < json_array_size(hMemberList); i++) {
+		DiscordGuildUser GuildUser = view_as<DiscordGuildUser>(json_array_get(hMemberList, i));
+		
+		DiscordUser user = GuildUser.GetUser();
+		char name[64];
+		char discrim[6];
+		user.GetUsername(name, sizeof(name));
+		user.GetDiscriminator(discrim, sizeof(discrim));
+		PrintToChatAll("Guild: %s User: %s#%s", guild, name, discrim);
+		
+		delete user;
+		
+		delete GuildUser;
+	}
+}
+
+public void OnGetOnlineMembersAll(DiscordBot bot, char[] guild, Handle hMemberList) {
+	for(int i = 0; i < json_array_size(hMemberList); i++) {
+		DiscordGuildUser GuildUser = view_as<DiscordGuildUser>(json_array_get(hMemberList, i));
+		
+		DiscordUser user = GuildUser.GetUser();
+		char name[64];
+		char discrim[6];
+		user.GetUsername(name, sizeof(name));
+		user.GetDiscriminator(discrim, sizeof(discrim));
+		PrintToChatAll("Guild: %s User: %s#%s", guild, name, discrim);
+		
+		delete user;
+		
+		delete GuildUser;
+	}
+}
+```
