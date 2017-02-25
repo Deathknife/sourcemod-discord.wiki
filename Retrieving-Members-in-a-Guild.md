@@ -1,35 +1,35 @@
 Requires atleast version 0.1.92
 
-## Getting Online Members in a Guild
-> void GetGuildOnlineMembers(char[] guild, OnGetOnlineMembers fCallback, int limit=250, char[] afterUserID="");
+## Getting Members in a Guild
+> void GetGuildMembers(char[] guild, OnGetMembers fCallback, int limit=250, char[] afterUserID="");
 
-Retrieves online members in a guild.
+Retrieves members in a guild.
 
 | Parameter 	| Description			|
 |-------	|-------			|
 | guild 	| Unique Guild Snowflake	|
-| fCallback   	| OnGetOnlineMembers callback called when member list is retrieved |
+| fCallback   	| OnGetMembers callback called when member list is retrieved |
 | limit		| Amount of users to display (1-1000) 250 is recommended. |
 | afterUserID	| the highest user id in the previous page (i.e it will display users only after that) Leave blank to start from beginning    	|
 
 ***
 
-## Getting All Online Members in a Guild
-> void GetGuildOnlineMembersAll(char[] guild, OnGetOnlineMembers fCallback, int perPage=250, char[] afterUserID="");
+## Getting All Members in a Guild
+> void GetGuildMembersAll(char[] guild, OnGetMembers fCallback, int perPage=250, char[] afterUserID="");
 
-Retrieves all online guild members starting from afterUserID.
+Retrieves all guild members starting from afterUserID.
 
 | Parameter 	| Description			|
 |-------	|-------			|
 | guild 	| Unique Guild Snowflake	|
-| fCallback   	| OnGetOnlineMembers callback called when member list is retrieved |
+| fCallback   	| OnGetMembers callback called when member list is retrieved |
 | perPage	| Amount of users to display (1-1000) 250 is recommended. |
 | afterUserID	| the highest user id in the previous page (i.e it will display users only after that) Leave blank to start from beginning    	|
 
 ***
-## Callback for getting Online Members
+## Callback for getting Members
 
-> OnGetOnlineMembers = function void(DiscordBot bot, char[] guild, Handle hMemberList);
+> OnGetMembers = function void(DiscordBot bot, char[] guild, Handle hMemberList);
 
 | Parameter 	| Description			|
 |-------	|-------			|
@@ -41,12 +41,12 @@ Retrieves all online guild members starting from afterUserID.
 ***
 ## Examples
 ```
-gBot.GetGuildOnlineMembers(id, OnGetOnlineMembers);
-gBot.GetGuildOnlineMembersAll(id, OnGetOnlineMembersAll);
+gBot.GetGuildMembers(id, OnGetMembers);
+gBot.GetGuildMembersAll(id, OnGetMembersAll);
 ```
 
 ```
-public void OnGetOnlineMembers(DiscordBot bot, char[] guild, Handle hMemberList) {
+public void OnGetMembers(DiscordBot bot, char[] guild, Handle hMemberList) {
 	for(int i = 0; i < json_array_size(hMemberList); i++) {
 		DiscordGuildUser GuildUser = view_as<DiscordGuildUser>(json_array_get(hMemberList, i));
 		
@@ -63,7 +63,7 @@ public void OnGetOnlineMembers(DiscordBot bot, char[] guild, Handle hMemberList)
 	}
 }
 
-public void OnGetOnlineMembersAll(DiscordBot bot, char[] guild, Handle hMemberList) {
+public void OnGetMembersAll(DiscordBot bot, char[] guild, Handle hMemberList) {
 	for(int i = 0; i < json_array_size(hMemberList); i++) {
 		DiscordGuildUser GuildUser = view_as<DiscordGuildUser>(json_array_get(hMemberList, i));
 		
