@@ -1,0 +1,39 @@
+Requires atleast version 0.1.92
+
+## Getting Online Members in a Guild
+> void GetGuildOnlineMembers(char[] guild, OnGetOnlineMembers fCallback, int limit=250, char[] afterUserID="");
+
+Retrieves online members in a guild.
+
+| Parameter 	| Description			|
+|-------	|-------			|
+| guild 	| Unique Guild Snowflake	|
+| fCallback   	| OnGetOnlineMembers callback called when member list is retrieved |
+| limit		| Amount of users to display (1-1000) 250 is recommended. |
+| afterUserID	| the highest user id in the previous page (i.e it will display users only after that) Leave blank to start from beginning    	|
+
+***
+
+## Getting Online Members in a Guild
+> void GetGuildOnlineMembersAll(char[] guild, OnGetOnlineMembers fCallback, int perPage=250, char[] afterUserID="");
+
+Retrieves all online guild members starting from afterUserID.
+
+| Parameter 	| Description			|
+|-------	|-------			|
+| guild 	| Unique Guild Snowflake	|
+| fCallback   	| OnGetOnlineMembers callback called when member list is retrieved |
+| perPage	| Amount of users to display (1-1000) 250 is recommended. |
+| afterUserID	| the highest user id in the previous page (i.e it will display users only after that) Leave blank to start from beginning    	|
+
+***
+## Callback for getting Online Members
+
+> OnGetOnlineMembers = function void(DiscordBot bot, char[] guild, Handle hMemberList);
+
+| Parameter 	| Description			|
+|-------	|-------			|
+| bot	 	| DiscordBot Handle of the bot (The handle will be different). Handle is closed after callback finished |
+| guild   	| Unique Guild Snowflake |
+| hMemberList	| JSON Array List containing Guild Member Objects. Handle is closed after callback finished |
+
