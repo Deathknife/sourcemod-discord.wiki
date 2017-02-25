@@ -14,7 +14,7 @@ Retrieves online members in a guild.
 
 ***
 
-## Getting Online Members in a Guild
+## Getting All Online Members in a Guild
 > void GetGuildOnlineMembersAll(char[] guild, OnGetOnlineMembers fCallback, int perPage=250, char[] afterUserID="");
 
 Retrieves all online guild members starting from afterUserID.
@@ -35,5 +35,5 @@ Retrieves all online guild members starting from afterUserID.
 |-------	|-------			|
 | bot	 	| DiscordBot Handle of the bot (The handle will be different). Handle is closed after callback finished |
 | guild   	| Unique Guild Snowflake |
-| hMemberList	| JSON Array List containing Guild Member Objects. Handle is closed after callback finished |
+| hMemberList	| JSON Array List containing [DiscordGuildUser](https://github.com/Deathknife/sourcemod-discord/wiki/Guild-Member-Object) Objects. Handle is closed after callback finished |
 
